@@ -1,0 +1,175 @@
+from banco_dados import carregar_produtos, carregar_vendas
+
+
+def gerar_relatorio_financeiro():
+    vendas = carregar_vendas()
+    print("\n" + "=" * 45)
+    print("         RELATÓRIO FINANCEIRO")
+    print("=" * 45)
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f5f0eb;
+  color: #3e2723;
+}
+
+header {
+  background-color: #4e342e;
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filtros {
+  margin-bottom: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-filtro {
+  padding: 8px 16px;
+  border: 1px solid #6d4c41;
+  background: #fff;
+  color: #4e342e;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.btn-filtro.ativo, .btn-filtro:hover {
+  background: #6d4c41;
+  color: #fff;
+}
+
+.grid-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 15px;
+}
+
+.card-produto {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-produto span.tag {
+  font-size: 0.75rem;
+  background: #efebe9;
+  padding: 3px 8px;
+  border-radius: 5px;
+  width: fit-content;
+  margin-bottom: 8px;
+}
+
+.card-produto button {
+  margin-top: 10px;
+  padding: 8px;
+  background: #5d4037;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card-produto button:hover {
+  background: #3e2723;
+}
+
+.cadastro-box, .carrinho-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-top: 20px;
+}
+
+.carrinho-section {
+  margin-top: 0;
+  height: fit-content;
+}
+
+#form-produto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#form-produto input, #form-produto select, #nome-cliente {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  flex: 1;
+}
+
+#nome-cliente {
+  width: 100%;
+}
+
+#form-produto button, .btn-principal {
+  padding: 10px 15px;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#lista-carrinho {
+  list-style: none;
+  margin: 15px 0;
+}
+
+#lista-carrinho li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.btn-remover {
+  background: #c62828;
+  color: #fff;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.total-box {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  margin: 15px 0;
+}
+
+.erro { color: #c62828; font-size: 0.9rem; margin-top: 8px; }
+.sucesso { color: #2e7d32; font-size: 0.9rem; margin-top: 8px; }
