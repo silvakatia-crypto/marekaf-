@@ -1,4 +1,3 @@
-# banco_dados.py
 import json
 import os
 from models import Produto
