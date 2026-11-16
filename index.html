@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafeteria Dev - Sistema de Pedidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>☕ Cafeteria Dev</h1>
+    <p>Faça seu pedido online ou gerencie os itens do cardápio</p>
+  </header>
+
+  <main class="container">
+    <!-- Seção do Cardápio -->
+    <section class="cardapio-section">
+      <div class="filtros">
+        <button class="btn-filtro ativo" data-categoria="Todos">Todos</button>
+        <button class="btn-filtro" data-categoria="Bebidas">Bebidas</button>
+        <button class="btn-filtro" data-categoria="Salgados">Salgados</button>
+        <button class="btn-filtro" data-categoria="Doces">Doces</button>
+      </div>
+
+      <div id="grid-cardapio" class="grid-produtos"></div>
+
+      <!-- Formulário de Cadastro de Produto -->
+      <div class="cadastro-box">
+        <h3>Adicionar Novo Produto ao Cardápio</h3>
+        <form id="form-produto">
+          <input type="text" id="nome-produto" placeholder="Nome do produto (ex: Mocha)">
+          <select id="categoria-produto">
+            <option value="Bebidas">Bebidas</option>
+            <option value="Salgados">Salgados</option>
+            <option value="Doces">Doces</option>
+          </select>
+          <input type="number" id="preco-produto" step="0.50" placeholder="Preço (R$)">
+          <button type="submit">Cadastrar Item</button>
+        </form>
+        <p id="mensagem-erro" class="erro"></p>
+      </div>
+    </section>
+
+    <!-- Seção do Carrinho -->
+    <aside class="carrinho-section">
+      <h2>🛒 Seu Pedido</h2>
+      <ul id="lista-carrinho"></ul>
+      <div class="total-box">
+        <span>Total:</span>
+        <strong>R$ <span id="valor-total">0.00</span></strong>
+      </div>
+      <input type="text" id="nome-cliente" placeholder="Seu nome para o pedido">
+      <button id="btn-finalizar" class="btn-principal">Finalizar Pedido</button>
+      <p id="status-pedido" class="sucesso"></p>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
